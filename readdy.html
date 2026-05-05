@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHOA - Web-Based HOA Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --brand-dark: #1a3a3a;
+            --brand-darker: #0f2626;
+            --brand-accent: #10b981;
+            --brand-accentLight: #6ee7b7;
+            --brand-warm: #f9fafb;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .min-h-screen {
+            min-height: 100vh;
+        }
+        
+        .bg-white {
+            background-color: white;
+        }
+        
+        .bg-brand-warm {
+            background-color: var(--brand-warm);
+        }
+        
+        .bg-brand-dark {
+            background-color: var(--brand-dark);
+        }
+        
+        .font-sans {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            transition: all 0.5s ease;
+            background: transparent;
+        }
+        
+        nav.scrolled {
+            background: rgba(10, 25, 25, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        @media (min-width: 1024px) {
+            .nav-container {
+                padding: 1rem 3rem;
+            }
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.125rem;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+            color: white;
+        }
+        
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+        
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+        }
+        
+        .nav-links a:hover {
+            color: var(--brand-accent);
+        }
+        
+        .btn-primary {
+            display: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.375rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+            background-color: white;
+            color: var(--brand-dark);
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+        
+        @media (min-width: 768px) {
+            .btn-primary {
+                display: inline-flex;
+            }
+        }
+        
+        .btn-primary:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 600px;
+            height: 100vh;
+            max-height: 900px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 38, 38, 0.9) 0%, rgba(15, 38, 38, 0.7) 50%, rgba(15, 38, 38, 0.5) 100%);
+            z-index: 1;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&h=900&fit=crop') center/cover;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            padding: 1.5rem;
+            max-width: 56rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-content {
+                padding: 0 3rem;
+            }
+        }
+        
+        .hero-label {
+            display: inline-block;
+            color: var(--brand-accentLight);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero h1 {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 640px) {
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .hero h1 {
+                font-size: 3.75rem;
+            }
+        }
+        
+        .hero p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 40rem;
+            margin-bottom: 2rem;
+            line-height: 1.625;
+        }
+        
+        @media (min-width: 768px) {
+            .hero p {
+                font-size: 1.125rem;
+            }
+        }
+        
+        .highlight {
+            color: var(--brand-accentLight);
+            font-weight: 600;
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .btn-group {
+                flex-direction: row;
+            }
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            padding: 0.875rem 2rem;
+            border-radius: 0.375rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-accent {
+            background-color: var(--brand-accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background-color: #059669;
+        }
+        
+        .btn-ghost {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-ghost:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            section {
+                padding: 7rem 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            section {
+                padding: 5rem 3rem;
+            }
+        }
+        
+        .section-container {
+            width: 100%;
+            max-width: 100%;
+        }
+        
+        @media (min-width: 1024px) {
+            .section-container {
+                padding: 0 5rem;
+            }
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 40rem;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-label {
+            color: var(--brand-accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            h2 {
+                font-size: 2.25rem;
+            }
+        }
+        
+        .section-desc {
+            color: #4b5563;
+            line-height: 1.625;
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        
+        @media (min-width: 1024px) {
+            .feature-card {
+                padding: 2rem;
+            }
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card.primary {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+            transform: translateY(-1rem);
+        }
+        
+        @media (min-width: 768px) {
+            .feature-card.primary {
+                transform: translateY(0);
+                margin: -1rem 0 1rem 0;
+            }
+        }
+        
+        .feature-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .feature-icon.accent {
+            background-color: var(--brand-accent);
+        }
+        
+        .feature-icon.dark {
+            background-color: var(--brand-dark);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-bottom: 0.75rem;
+        }
+        
+        .feature-card p {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+            line-height: 1.625;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #374151;
+            margin-bottom: 0.75rem;
+        }
+        
+        .feature-list .check {
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .feature-card.primary .check {
+            background-color: var(--brand-dark);
+        }
+        
+        .feature-card:not(.primary) .check {
+            background-color: var(--brand-accent);
+        }
+        
+        /* Steps Section */
+        .steps-container {
+            position: relative;
+        }
+        
+        .steps-line {
+            display: none;
+            position: absolute;
+            top: 4rem;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(to right, var(--brand-accent), var(--brand-dark), var(--brand-accent));
+        }
+        
+        @media (min-width: 1024px) {
+            .steps-line {
+                display: block;
+            }
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @media (min-width: 640px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .steps-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .step-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            position: relative;
+            z-index: 10;
+            transition: background-color 0.3s;
+            color: white;
+            font-size: 1.25rem;
+        }
+        
+        .step:hover .step-icon {
+            background-color: var(--brand-accent);
+        }
+        
+        .step-number {
+            color: var(--brand-accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step h4 {
+            font-weight: 700;
+            color: var(--brand-dark);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step p {
+            font-size: 0.75rem;
+            color: #6b7280;
+            line-height: 1.5;
+            max-width: 12.5rem;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 640px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .team-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+        
+        .team-member {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .team-avatar {
+            width: 7rem;
+            height: 7rem;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.25rem;
+            border: 2px solid rgba(110, 231, 183, 0.3);
+        }
+        
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .team-name {
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .team-role {
+            color: var(--brand-accentLight);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+        
+        .team-desc {
+            color: #cbd5e1;
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+        
+        .advisor-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 9999px;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3.5rem;
+        }
+        
+        .advisor-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: #f0fdf4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--brand-accent);
+            font-size: 1.125rem;
+        }
+        
+        .advisor-info p {
+            margin: 0;
+        }
+        
+        .advisor-info .advisor-title {
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .advisor-info .advisor-desc {
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+        
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr 1.5fr;
+            }
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .contact-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: #f0fdf4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--brand-accent);
+            font-size: 1.125rem;
+        }
+        
+        .contact-item .label {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+        
+        .contact-item .value {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--brand-dark);
+            margin-top: 0.25rem;
+        }
+        
+        /* Form */
+        .contact-form {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        @media (min-width: 1024px) {
+            .contact-form {
+                padding: 2.5rem;
+            }
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        @media (min-width: 640px) {
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--brand-dark);
+            margin-bottom: 0.375rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border: 1px solid #e5e7eb;
+            font-size: 0.875rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            ring: 2px;
+            ring-color: rgba(16, 185, 129, 0.3);
+            border-color: var(--brand-accent);
+        }
+        
+        textarea {
+            resize: none;
+        }
+        
+        .char-count {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 0.25rem;
+            text-align: right;
+        }
+        
+        .submit-btn {
+            width: 100%;
+        }
+        
+        @media (min-width: 640px) {
+            .submit-btn {
+                width: auto;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--brand-dark);
+            padding: 3.5rem 1.5rem 4rem;
+        }
+        
+        @media (min-width: 768px) {
+            footer {
+                padding: 4rem 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            footer {
+                padding: 3.5rem 3rem 4rem;
+            }
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+        
+        .footer-col h3, .footer-col h4 {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.875rem;
+        }
+        
+        .footer-col p {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            line-height: 1.625;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 0.625rem;
+        }
+        
+        .footer-col ul a {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul a:hover {
+            color: var(--brand-accentLight);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .social-link {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+            font-size: 0.875rem;
+        }
+        
+        .social-link:hover {
+            background-color: var(--brand-accent);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            text-align: center;
+        }
+        
+        @media (min-width: 640px) {
+            .footer-bottom {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+        
+        .footer-text {
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+        
+        /* Utility Classes */
+        .reveal {
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        .scroll-icon {
+            width: 1.25rem;
+            height: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0.625rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 0.25rem 0;
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-dot {
+            width: 0.25rem;
+            height: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(8px);
+            }
+            60% {
+                transform: translateY(4px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div class="min-h-screen bg-white font-sans">
+            <!-- Navigation -->
+            <nav id="navbar">
+                <div class="nav-container">
+                    <a href="#" class="logo">SmartHOA</a>
+                    <div class="nav-links">
+                        <a href="#overview">Overview</a>
+                        <a href="#features">Features</a>
+                        <a href="#how-it-works">How It Works</a>
+                        <a href="#team">Team</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <a href="#contact" class="btn-primary">Get in Touch</a>
+                </div>
+            </nav>
+
+            <main>
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="hero-bg"></div>
+                    <div class="hero-content">
+                        <span class="hero-label">Capstone Project 2025</span>
+                        <h1>Web-Based HOA Management System</h1>
+                        <p>An integrated platform combining <span class="highlight">SMS Notification</span>, <span class="highlight">QR/RFID Access Control</span>, and <span class="highlight">Automated Payment Monitoring</span> to transform how homeowners associations operate in the digital age.</p>
+                        <div class="btn-group">
+                            <a href="#features" class="btn btn-accent">
+                                Explore Features
+                                <i class="ri-arrow-right-line"></i>
+                            </a>
+                            <a href="#how-it-works" class="btn btn-ghost">
+                                See How It Works
+                            </a>
+                        </div>
+                    </div>
+                    <div class="scroll-indicator">
+                        <span>Scroll</span>
+                        <div class="scroll-icon">
+                            <div class="scroll-dot"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Overview Section -->
+                <section id="overview" class="bg-white">
+                    <div class="section-container">
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center;">
+                            <div style="grid-column: 1; order: 1;">
+                                <img alt="Smart Community Gate" style="width: 100%; border-radius: 0.75rem; height: 320px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop">
+                            </div>
+                            <div style="grid-column: 1; order: 2;">
+                                <span class="section-label">About the Project</span>
+                                <h2>Bridging the Gap Between Traditional HOA Management and Modern Technology</h2>
+                                <p class="section-desc">Homeowners Associations (HOAs) traditionally rely on manual processes for member registration, fee collection, and gate access management. This capstone project addresses these inefficiencies by developing a comprehensive web-based management system that integrates three core technologies: real-time SMS notifications for instant communication, QR/RFID-based access control for automated entry, and a robust payment monitoring module for transparent financial tracking.</p>
+                                <p class="section-desc" style="margin-top: 1.5rem; margin-bottom: 2rem;">The system empowers both HOA administrators and residents with a centralized platform that eliminates paperwork, reduces human error, and ensures secure, contactless community access.</p>
+                                
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                                    <div style="display: flex; gap: 0.75rem;">
+                                        <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: #f0fdf4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--brand-accent); font-size: 1.125rem;"><i class="ri-shield-check-line"></i></div>
+                                        <div>
+                                            <h4 style="font-weight: 600; color: var(--brand-dark); font-size: 0.875rem;">Secure Access</h4>
+                                            <p style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">QR & RFID dual verification</p>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 0.75rem;">
+                                        <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: #f0fdf4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--brand-accent); font-size: 1.125rem;"><i class="ri-notification-3-line"></i></div>
+                                        <div>
+                                            <h4 style="font-weight: 600; color: var(--brand-dark); font-size: 0.875rem;">Instant Alerts</h4>
+                                            <p style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">SMS in real-time</p>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 0.75rem;">
+                                        <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: #f0fdf4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--brand-accent); font-size: 1.125rem;"><i class="ri-wallet-3-line"></i></div>
+                                        <div>
+                                            <h4 style="font-weight: 600; color: var(--brand-dark); font-size: 0.875rem;">Auto Payments</h4>
+                                            <p style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">Monitor dues effortlessly</p>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 0.75rem;">
+                                        <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: #f0fdf4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--brand-accent); font-size: 1.125rem;"><i class="ri-dashboard-3-line"></i></div>
+                                        <div>
+                                            <h4 style="font-weight: 600; color: var(--brand-dark); font-size: 0.875rem;">Live Dashboard</h4>
+                                            <p style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">Analytics at a glance</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section id="features" class="bg-brand-warm">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <span class="section-label">Core Capabilities</span>
+                            <h2>Three Integrated Systems, One Solution</h2>
+                            <p class="section-desc">Each module works independently yet connects seamlessly, creating a powerful ecosystem for modern HOA management.</p>
+                        </div>
+
+                        <div class="features-grid">
+                            <!-- SMS Notifications -->
+                            <div class="feature-card">
+                                <div class="feature-icon accent">
+                                    <i class="ri-message-3-line"></i>
+                                </div>
+                                <h3>SMS Notification System</h3>
+                                <p>Keep residents informed instantly. Send automated payment reminders, gate access confirmations, community announcements, and emergency alerts directly to mobile phones.</p>
+                                <ul class="feature-list">
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Automated payment due reminders
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Gate entry/exit confirmations
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Community bulletin broadcasts
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Emergency alert distribution
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- QR/RFID Access -->
+                            <div class="feature-card primary">
+                                <div style="display: inline-block; position: relative; top: -1.5rem; margin-bottom: -0.5rem;">
+                                    <span style="background-color: var(--brand-accent); color: white; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; white-space: nowrap;">Core Feature</span>
+                                </div>
+                                <div class="feature-icon dark">
+                                    <i class="ri-qr-code-line"></i>
+                                </div>
+                                <h3>QR & RFID Access Control</h3>
+                                <p>Secure, contactless entry for residents and visitors. Generate unique QR codes per household and assign RFID cards for seamless gate authentication with real-time logging.</p>
+                                <ul class="feature-list">
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Unique QR codes per household
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        RFID card integration
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Visitor pass generation
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Complete access audit logs
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Payment Monitoring -->
+                            <div class="feature-card">
+                                <div class="feature-icon accent">
+                                    <i class="ri-bar-chart-grouped-line"></i>
+                                </div>
+                                <h3>Automated Payment Monitoring</h3>
+                                <p>Transform fee collection with digital tracking, automated invoicing, receipt generation, and transparent financial reporting for complete HOA financial oversight.</p>
+                                <ul class="feature-list">
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Digital invoice generation
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Payment status tracking
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Automated receipt emails
+                                    </li>
+                                    <li>
+                                        <span class="check">✓</span>
+                                        Financial report exports
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How It Works Section -->
+                <section id="how-it-works" class="bg-white">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <span class="section-label">System Architecture</span>
+                            <h2>How the System Works</h2>
+                            <p class="section-desc">A streamlined workflow from resident registration to automated payment tracking, ensuring every interaction is logged, secured, and communicated.</p>
+                        </div>
+
+                        <div class="steps-container">
+                            <div class="steps-line"></div>
+                            <div class="steps-grid">
+                                <div class="step">
+                                    <div class="step-icon">
+                                        <i class="ri-user-add-line"></i>
+                                    </div>
+                                    <span class="step-number">Step 01</span>
+                                    <h4>Resident Registration</h4>
+                                    <p>Homeowners register via the web portal, providing household details, vehicle info, and mobile numbers for SMS setup.</p>
+                                </div>
+
+                                <div class="step">
+                                    <div class="step-icon">
+                                        <i class="ri-qr-code-line"></i>
+                                    </div>
+                                    <span class="step-number">Step 02</span>
+                                    <h4>Access Credentials Issued</h4>
+                                    <p>The system generates unique QR codes and assigns RFID cards per household, linked to the resident profile.</p>
+                                </div>
+
+                                <div class="step">
+                                    <div class="step-icon">
+                                        <i class="ri-scan-line"></i>
+                                    </div>
+                                    <span class="step-number">Step 03</span>
+                                    <h4>Gate Access Scan</h4>
+                                    <p>Residents scan QR or tap RFID at the gate. The system verifies credentials instantly and logs the access event.</p>
+                                </div>
+
+                                <div class="step">
+                                    <div class="step-icon">
+                                        <i class="ri-message-3-line"></i>
+                                    </div>
+                                    <span class="step-number">Step 04</span>
+                                    <h4>Real-Time SMS Alert</h4>
+                                    <p>An automated SMS is sent to the resident confirming gate entry, along with timestamp and vehicle details.</p>
+                                </div>
+
+                                <div class="step">
+                                    <div class="step-icon">
+                                        <i class="ri-money-cny-circle-line"></i>
+                                    </div>
+                                    <span class="step-number">Step 05</span>
+                                    <h4>Payment Monitoring</h4>
+                                    <p>Monthly dues are tracked automatically. Overdue accounts trigger SMS reminders and dashboard alerts for admins.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Team Section -->
+                <section id="team" class="bg-brand-dark">
+                    <div class="section-container">
+                        <div class="section-header" style="max-width: 40rem; margin: 0 auto 4rem;">
+                            <span style="color: var(--brand-accentLight); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1rem; display: block;">The People Behind It</span>
+                            <h2 style="color: white;">Meet the Development Team</h2>
+                            <p style="color: #cbd5e1; line-height: 1.625;">A dedicated group of students who designed, built, and tested every component of the SmartHOA system from concept to deployment.</p>
+                        </div>
+
+                        <div class="team-grid">
+                            <div class="team-member">
+                                <div class="team-avatar">
+                                    <img alt="Maria Santos" src="https://i.pravatar.cc/150?img=1">
+                                </div>
+                                <h4 class="team-name">Maria Santos</h4>
+                                <span class="team-role">Project Lead & Full-Stack Developer</span>
+                                <p class="team-desc">Architected the system backend, integrated SMS gateway APIs, and led overall project planning.</p>
+                            </div>
+
+                            <div class="team-member">
+                                <div class="team-avatar">
+                                    <img alt="Juan dela Cruz" src="https://i.pravatar.cc/150?img=2">
+                                </div>
+                                <h4 class="team-name">Juan dela Cruz</h4>
+                                <span class="team-role">Frontend & UI/UX Designer</span>
+                                <p class="team-desc">Designed the user interface, built the responsive dashboard, and implemented QR code generation module.</p>
+                            </div>
+
+                            <div class="team-member">
+                                <div class="team-avatar">
+                                    <img alt="Carlos Reyes" src="https://i.pravatar.cc/150?img=3">
+                                </div>
+                                <h4 class="team-name">Carlos Reyes</h4>
+                                <span class="team-role">Hardware & RFID Integration</span>
+                                <p class="team-desc">Developed the Arduino-based RFID reader firmware and built the physical access control prototype.</p>
+                            </div>
+
+                            <div class="team-member">
+                                <div class="team-avatar">
+                                    <img alt="Ana Garcia" src="https://i.pravatar.cc/150?img=4">
+                                </div>
+                                <h4 class="team-name">Ana Garcia</h4>
+                                <span class="team-role">Database & Payment Module</span>
+                                <p class="team-desc">Designed the relational database schema, implemented automated payment tracking, and receipt generation.</p>
+                            </div>
+
+                            <div class="team-member">
+                                <div class="team-avatar">
+                                    <img alt="Miguel Torres" src="https://i.pravatar.cc/150?img=5">
+                                </div>
+                                <h4 class="team-name">Miguel Torres</h4>
+                                <span class="team-role">QA & Documentation</span>
+                                <p class="team-desc">Led system testing, bug tracking, and compiled the complete technical documentation and user manual.</p>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 3.5rem;">
+                            <div class="advisor-badge">
+                                <div class="advisor-icon">
+                                    <i class="ri-user-star-line"></i>
+                                </div>
+                                <div class="advisor-info">
+                                    <p class="advisor-title">Project Advisor</p>
+                                    <p class="advisor-desc">Prof. Dr. Emmanuel Cabrera — Computer Science Department</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Section -->
+                <section id="contact" class="bg-brand-warm">
+                    <div class="section-container">
+                        <div class="contact-wrapper">
+                            <div class="contact-info">
+                                <div>
+                                    <span class="section-label">Get in Touch</span>
+                                    <h2>Interested in Learning More?</h2>
+                                    <p class="section-desc" style="margin-top: 2rem;">Whether you are evaluating this capstone project, interested in adopting the system for your community, or simply want to know more about the technology behind it, feel free to reach out.</p>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="ri-mail-line"></i>
+                                    </div>
+                                    <div>
+                                        <p class="label">Email</p>
+                                        <p class="value">smarthoa.capstone@university.edu</p>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="ri-map-pin-line"></i>
+                                    </div>
+                                    <div>
+                                        <p class="label">Institution</p>
+                                        <p class="value">University Computer Science Department</p>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="ri-calendar-line"></i>
+                                    </div>
+                                    <div>
+                                        <p class="label">Defense Date</p>
+                                        <p class="value">May 2025</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form class="contact-form" onsubmit="handleSubmit(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="name">Full Name</label>
+                                        <input id="name" type="text" name="name" placeholder="Your name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input id="email" type="email" name="email" placeholder="you@example.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="subject">Subject</label>
+                                    <select id="subject" name="subject" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="project-inquiry">Project Inquiry</option>
+                                        <option value="demo-request">Demo Request</option>
+                                        <option value="collaboration">Collaboration</option>
+                                        <option value="feedback">Feedback</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Tell us about your interest or question..." required></textarea>
+                                    <p class="char-count"><span id="charCount">0</span>/500</p>
+                                </div>
+
+                                <button type="submit" class="btn btn-accent submit-btn">
+                                    Send Message
+                                    <i class="ri-send-plane-line"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer>
+                <div class="section-container">
+                    <div class="footer-grid">
+                        <div class="footer-col">
+                            <h3>SmartHOA</h3>
+                            <p>A capstone project exploring the intersection of web technology and community management. Built to modernize how homeowners associations operate.</p>
+                            <p style="font-size: 0.75rem; color: #64748b;">Capstone Project 2025</p>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Navigation</h4>
+                            <ul>
+                                <li><a href="#overview">Overview</a></li>
+                                <li><a href="#features">Features</a></li>
+                                <li><a href="#how-it-works">How It Works</a></li>
+                                <li><a href="#team">Team</a></li>
+                                <li><a href="#contact">Contact</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Connect</h4>
+                            <div class="social-links">
+                                <a href="#" class="social-link" aria-label="GitHub">
+                                    <i class="ri-github-fill"></i>
+                                </a>
+                                <a href="#" class="social-link" aria-label="LinkedIn">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="mailto:smarthoa.capstone@university.edu" class="social-link" aria-label="Email">
+                                    <i class="ri-mail-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom">
+                        <p class="footer-text">Capstone Project 2025 | Computer Science Department</p>
+                        <p class="footer-text">All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 25, 25, 0.95)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Character count
+        const messageInput = document.getElementById('message');
+        const charCount = document.getElementById('charCount');
+        messageInput.addEventListener('input', () => {
+            charCount.textContent = messageInput.value.length;
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+            charCount.textContent = '0';
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
